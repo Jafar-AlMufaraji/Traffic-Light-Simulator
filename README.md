@@ -8,7 +8,13 @@ A C# Windows Forms simulation of a traffic light with a color-matched countdown.
 
 ## How it works
 
-The form hosts a reusable Windows Forms control called **ctrlTraficLight**. A timer ticks once per second. The control updates the countdown, switches the signal image, and raises an event when a new light turns on. The cycle continues without any prompts.
+I built **ctrlTraficLight** as a reusable C# **UserControl** so I could use the same traffic light in different Windows Forms projects. The control manages the timer, countdown, signal images, and transitions between colors.
+
+## Configuring and reusing the control
+
+Set **RedTime**, **OrangeTime**, and **GreenTime** to configure the countdown for each color. The host form can call **Start()** and **Stop()** to control the simulation and subscribe to events to respond when the signal changes.
+
+Each event carries the current color and its configured duration. For example, a driving simulator could subscribe to **GreenLightOn** to start a car moving. Keeping that decision in the host form makes the traffic light easier to maintain and reuse across applications.
 
 | Light | Starting count | Event |
 | --- | ---: | --- |
